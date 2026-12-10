@@ -18,14 +18,24 @@ import {
   ShieldCheck,
   Wallet,
 } from "lucide-react";
-import {
-  COMMERCIAL_TERMS,
-  FINANCIAL_SUMMARY,
-  formatCOP,
-  QUOTE_METADATA,
-} from "@/data/domus-quote";
+import { formatCOP } from "@/lib/format";
+import type {
+  CommercialTermsContent,
+  FinancialSummary,
+  QuoteMetadata,
+} from "@/types/proposal";
 
-export default function CommercialTerms() {
+interface CommercialTermsProps {
+  metadata: QuoteMetadata;
+  financialSummary: FinancialSummary;
+  commercialTerms: CommercialTermsContent;
+}
+
+export default function CommercialTerms({
+  metadata,
+  financialSummary,
+  commercialTerms,
+}: CommercialTermsProps) {
   const [copiedAccount, setCopiedAccount] = useState(false);
 
   const handlePrint = () => {
@@ -35,7 +45,7 @@ export default function CommercialTerms() {
   const handleCopyAccount = async () => {
     try {
       await navigator.clipboard.writeText(
-        COMMERCIAL_TERMS.paymentScheme.bankAccount.accountNumber
+        commercialTerms.paymentScheme.bankAccount.accountNumber
       );
       setCopiedAccount(true);
       window.setTimeout(() => setCopiedAccount(false), 2200);
@@ -44,7 +54,10 @@ export default function CommercialTerms() {
     }
   };
 
-  const scheme = COMMERCIAL_TERMS.paymentScheme;
+  const scheme = commercialTerms.paymentScheme;
+  const mailtoSubject = encodeURIComponent(
+    `Propuesta ${metadata.client.building} - Cotización ${metadata.quoteNumber}`
+  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -98,7 +111,7 @@ export default function CommercialTerms() {
                   {scheme.badge}
                 </span>
                 <span className="text-gold-gradient font-mono text-2xl font-bold tabular-nums sm:text-3xl">
-                  {formatCOP(FINANCIAL_SUMMARY.total)}
+                  {formatCOP(financialSummary.total)}
                 </span>
               </div>
             </div>
@@ -109,31 +122,31 @@ export default function CommercialTerms() {
                 <span>
                   Subtotal bruto:{" "}
                   <strong className="text-slate-100">
-                    {formatCOP(FINANCIAL_SUMMARY.subtotal)}
+                    {formatCOP(financialSummary.subtotal)}
                   </strong>
                 </span>
                 <span>
-                  Dto. 9,0%:{" "}
+                  Dto. {Math.round(financialSummary.discountRate * 100)}%:{" "}
                   <strong className="text-[#10B981]">
-                    -{formatCOP(FINANCIAL_SUMMARY.discountAmount)}
+                    -{formatCOP(financialSummary.discountAmount)}
                   </strong>
                 </span>
                 <span>
                   Base gravable:{" "}
                   <strong className="text-slate-100">
-                    {formatCOP(FINANCIAL_SUMMARY.discountedSubtotal)}
+                    {formatCOP(financialSummary.discountedSubtotal)}
                   </strong>
                 </span>
                 <span>
-                  IVA 19%:{" "}
+                  IVA {Math.round(financialSummary.ivaRate * 100)}%:{" "}
                   <strong className="text-[#38BDF8]">
-                    {formatCOP(FINANCIAL_SUMMARY.ivaAmount)}
+                    {formatCOP(financialSummary.ivaAmount)}
                   </strong>
                 </span>
                 <span>
                   Total neto:{" "}
                   <strong className="text-[#F3E5AB]">
-                    {formatCOP(FINANCIAL_SUMMARY.total)}
+                    {formatCOP(financialSummary.total)}
                   </strong>
                 </span>
               </div>
@@ -235,20 +248,20 @@ export default function CommercialTerms() {
                 <div>
                   <div className="flex items-center gap-2.5 text-base font-bold text-slate-100">
                     <ShieldCheck className="h-5 w-5 text-[#10B981]" />
-                    {COMMERCIAL_TERMS.warranty.duration}
+                    {commercialTerms.warranty.duration}
                   </div>
                   <p className="mt-2.5 text-[15px] leading-relaxed text-slate-300 sm:text-base">
-                    {COMMERCIAL_TERMS.warranty.description}
+                    {commercialTerms.warranty.description}
                   </p>
                 </div>
 
                 <div>
                   <div className="flex items-center gap-2.5 text-base font-bold text-slate-100">
                     <CalendarCheck2 className="h-5 w-5 text-[#38BDF8]" />
-                    Validez: {COMMERCIAL_TERMS.validity.days} Días Calendario
+                    Validez: {commercialTerms.validity.days} Días Calendario
                   </div>
                   <p className="mt-2.5 text-[15px] leading-relaxed text-slate-300 sm:text-base">
-                    {COMMERCIAL_TERMS.validity.description}
+                    {commercialTerms.validity.description}
                   </p>
                 </div>
               </div>
@@ -258,7 +271,7 @@ export default function CommercialTerms() {
                   <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
                   <p className="text-sm leading-relaxed text-slate-300">
                     <strong className="text-amber-200">Nota legal: </strong>
-                    {COMMERCIAL_TERMS.warranty.exclusions}
+                    {commercialTerms.warranty.exclusions}
                   </p>
                 </div>
 
@@ -266,15 +279,15 @@ export default function CommercialTerms() {
                   <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
                   <p className="text-sm leading-relaxed text-slate-300">
                     <strong className="text-[#38BDF8]">
-                      {COMMERCIAL_TERMS.scopeDelimitation.title}:{" "}
+                      {commercialTerms.scopeDelimitation.title}:{" "}
                     </strong>
-                    {COMMERCIAL_TERMS.scopeDelimitation.description}
+                    {commercialTerms.scopeDelimitation.description}
                   </p>
                 </div>
               </div>
             </motion.div>
 
-            {/* MEGASEGURIDAD Executive Contact & Print Card */}
+            {/* Executive Contact & Print Card */}
             <motion.aside
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -290,15 +303,15 @@ export default function CommercialTerms() {
                 <div className="print-dark-logo inline-flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#050608] px-4 py-2.5">
                   <span className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14">
                     <Image
-                      src={QUOTE_METADATA.provider.logoPath}
-                      alt="Logo MEGASEGURIDAD"
+                      src={metadata.provider.logoPath}
+                      alt={`Logo ${metadata.provider.brandName}`}
                       fill
                       sizes="56px"
                       className="object-contain"
                     />
                   </span>
                   <span className="text-xl font-bold tracking-[0.14em] text-slate-100 uppercase">
-                    {QUOTE_METADATA.provider.brandName}
+                    {metadata.provider.brandName}
                   </span>
                 </div>
 
@@ -307,11 +320,10 @@ export default function CommercialTerms() {
                     Contacto Directo de Gerencia
                   </p>
                   <h3 className="mt-1.5 text-2xl font-bold text-slate-50 sm:text-3xl">
-                    {QUOTE_METADATA.provider.representative}
+                    {metadata.provider.representative}
                   </h3>
                   <p className="mt-1 text-base font-medium text-[#38BDF8]">
-                    {QUOTE_METADATA.provider.role} ·{" "}
-                    {QUOTE_METADATA.provider.legalName}
+                    {metadata.provider.role} · {metadata.provider.legalName}
                   </p>
                 </div>
 
@@ -320,27 +332,25 @@ export default function CommercialTerms() {
                     <Phone className="h-4 w-4 shrink-0 text-[#D4AF37]" />
                     <dt className="visually-hidden">Teléfono</dt>
                     <dd className="font-mono">
-                      {QUOTE_METADATA.provider.phoneFormatted}
+                      {metadata.provider.phoneFormatted}
                     </dd>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" />
                     <dt className="visually-hidden">Correo electrónico</dt>
-                    <dd className="break-all">
-                      {QUOTE_METADATA.provider.email}
-                    </dd>
+                    <dd className="break-all">{metadata.provider.email}</dd>
                   </div>
                   <div className="flex items-center gap-3">
                     <MapPin className="h-4 w-4 shrink-0 text-[#D4AF37]" />
                     <dt className="visually-hidden">Dirección</dt>
-                    <dd>{QUOTE_METADATA.provider.address}</dd>
+                    <dd>{metadata.provider.address}</dd>
                   </div>
                 </dl>
               </div>
 
               <div className="no-print mt-8 space-y-3">
                 <a
-                  href={QUOTE_METADATA.provider.whatsappUrl}
+                  href={metadata.provider.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#059669] px-5 py-4 text-base font-bold text-white shadow-[0_8px_28px_rgba(16,185,129,0.28)] transition hover:brightness-110"
@@ -351,7 +361,7 @@ export default function CommercialTerms() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <a
-                    href={`mailto:${QUOTE_METADATA.provider.email}?subject=Propuesta%20Edificio%20Domus%20-%20Cotizaci%C3%B3n%20${QUOTE_METADATA.quoteNumber}`}
+                    href={`mailto:${metadata.provider.email}?subject=${mailtoSubject}`}
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-[#D4AF37]/50 hover:bg-white/[0.08]"
                   >
                     <Mail className="h-4 w-4 text-[#38BDF8]" />

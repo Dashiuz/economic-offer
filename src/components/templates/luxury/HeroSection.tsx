@@ -20,14 +20,13 @@ import {
   ScanFace,
   ShieldCheck,
 } from "lucide-react";
-import {
-  FINANCIAL_SUMMARY,
-  formatCOP,
-  HERO_METRICS,
+import { formatCOP } from "@/lib/format";
+import type {
+  FinancialSummary,
+  HeroContent,
   HeroMetric,
-  QUOTE_ITEMS,
-  QUOTE_METADATA,
-} from "@/data/domus-quote";
+  QuoteMetadata,
+} from "@/types/proposal";
 
 const METRIC_ICONS: Record<string, typeof ScanFace> = {
   faciales: ScanFace,
@@ -96,7 +95,21 @@ function AnimatedCounter({
   );
 }
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  metadata: QuoteMetadata;
+  hero: HeroContent;
+  metrics: HeroMetric[];
+  financialSummary: FinancialSummary;
+  hasZonesSection?: boolean;
+}
+
+export default function HeroSection({
+  metadata,
+  hero,
+  metrics,
+  financialSummary,
+  hasZonesSection = true,
+}: HeroSectionProps) {
   return (
     <MotionConfig reducedMotion="user">
       <section
@@ -119,16 +132,16 @@ export default function HeroSection() {
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-[#F3E5AB] uppercase sm:text-sm">
               <ShieldCheck className="h-4 w-4 text-[#D4AF37]" />
-              Cotización Oficial #{QUOTE_METADATA.quoteNumber}
+              Cotización Oficial #{metadata.quoteNumber}
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs text-slate-300 sm:text-sm">
               <Building2 className="h-4 w-4 text-[#38BDF8]" />
-              {QUOTE_METADATA.client.building} · {QUOTE_METADATA.client.stratum}
+              {metadata.client.building} · {metadata.client.stratum}
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs text-slate-300 sm:text-sm">
               <CalendarClock className="h-4 w-4 text-[#10B981]" />
-              Atención: {QUOTE_METADATA.client.attention} · Validez{" "}
-              {QUOTE_METADATA.validityDays} días
+              Atención: {metadata.client.attention} · Validez{" "}
+              {metadata.validityDays} días
             </span>
           </motion.div>
 
@@ -142,55 +155,27 @@ export default function HeroSection() {
             >
               <div>
                 <p className="mb-3 text-xs font-semibold tracking-[0.22em] text-[#D4AF37] uppercase sm:text-sm">
-                  Control de Accesos y Seguridad · Bogotá
+                  {hero.eyebrow}
                 </p>
                 <h1 className="text-3xl font-bold tracking-[-0.03em] text-slate-50 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
-                  Ingreso Ágil,{" "}
-                  <span className="text-gold-gradient">Seguro y Autónomo</span>{" "}
-                  para el Edificio Domus
+                  {hero.titlePrefix}
+                  <span className="text-gold-gradient">
+                    {hero.titleHighlight}
+                  </span>
+                  {hero.titleSuffix}
                 </h1>
                 <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg lg:text-[1.15rem]">
-                  Una solución completa y estética para el edificio: residentes
-                  que pueden ingresar con la lectura de placas o por la puerta
-                  peatonal en segundos; visitantes que solo pueden ingresar con
-                  autorización del residente y registro facial y de placas,
-                  ventanilla segura para domicilios y estación de trabajo para el
-                  vigilante.
+                  {hero.summary}
                 </p>
 
                 {/* Key Value Highlights */}
                 <ul className="mt-6 grid gap-3.5 text-[15px] leading-relaxed text-slate-300 sm:grid-cols-2 sm:text-base">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#10B981]" />
-                    <span>
-                      Autonomía en ingresos y accesos peatonales o vehiculares,
-                      aun si el guarda está en otro lugar o desarrollando otra
-                      labor.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#10B981]" />
-                    <span>
-                      Recepción segura de paquetes y domicilios sin tener que
-                      abrir la puerta principal.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#10B981]" />
-                    <span>
-                      Software central permanente para las puertas controladas,
-                      vehículos y registro de visitantes.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#10B981]" />
-                    <span>
-                      Tecnología adaptable para añadir más cámaras y ampliar los
-                      sistemas actuales de análogos a IP. Grabaciones de
-                      sistemas de control de acceso y vehicular hasta por 30
-                      días.
-                    </span>
-                  </li>
+                  {hero.highlights.map((highlight, index) => (
+                    <li key={index} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#10B981]" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
@@ -203,12 +188,14 @@ export default function HeroSection() {
                   Ver Propuesta Económica
                   <ArrowDownRight className="h-5 w-5" />
                 </a>
-                <a
-                  href="#zonas"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-4 text-base font-semibold text-slate-100 transition hover:border-[#D4AF37]/50 hover:bg-white/[0.07]"
-                >
-                  Explorar Cobertura por Zonas
-                </a>
+                {hasZonesSection ? (
+                  <a
+                    href="#zonas"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-4 text-base font-semibold text-slate-100 transition hover:border-[#D4AF37]/50 hover:bg-white/[0.07]"
+                  >
+                    Explorar Cobertura por Zonas
+                  </a>
+                ) : null}
               </div>
             </motion.div>
 
@@ -222,8 +209,8 @@ export default function HeroSection() {
               <div className="luxury-card relative overflow-hidden rounded-2xl p-2.5 shadow-2xl">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#0D1018]">
                   <Image
-                    src="/images/hero-domus-facade.webp"
-                    alt="Fachada del Edificio Domus con proyección de cámaras LPR y lectores faciales"
+                    src={hero.facadeImage}
+                    alt={hero.facadeAlt}
                     fill
                     priority
                     fetchPriority="high"
@@ -237,15 +224,12 @@ export default function HeroSection() {
                   <div className="absolute right-3 bottom-3 left-3 flex items-end justify-between gap-3 rounded-xl border border-white/10 bg-[#090A0F]/85 px-4 py-3 backdrop-blur-md">
                     <div>
                       <p className="text-xs font-semibold tracking-wider text-[#D4AF37] uppercase">
-                        {QUOTE_METADATA.client.address}
+                        {metadata.client.address}
                       </p>
                       <p className="text-base font-semibold text-slate-100">
-                        Cobertura Integral de Accesos
+                        {hero.facadeCaption}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-lg border border-[#10B981]/30 bg-[#10B981]/15 px-3 py-1 font-mono text-xs font-semibold text-[#10B981] sm:text-sm">
-                      {QUOTE_ITEMS.length} Ítems
-                    </span>
                   </div>
                 </div>
               </div>
@@ -254,17 +238,21 @@ export default function HeroSection() {
               <div className="luxury-card print-keep-together flex flex-col justify-between gap-4 rounded-2xl border-[#D4AF37]/35 bg-gradient-to-r from-[#D4AF37]/12 via-[#12141D] to-[#12141D] px-6 py-5 sm:flex-row sm:items-center">
                 <div className="min-w-0 space-y-1">
                   <span className="block text-xs font-semibold tracking-wider text-[#F3E5AB] uppercase">
-                    Inversión Total con Dto. 9% (IVA Incluido)
+                    Inversión Total con Dto.{" "}
+                    {Math.round(financialSummary.discountRate * 100)}% (IVA
+                    Incluido)
                   </span>
                   <p className="font-mono text-xs leading-relaxed text-slate-300 tabular-nums sm:text-[13px]">
-                    Subtotal {formatCOP(FINANCIAL_SUMMARY.subtotal)} · Dto. 9% -
-                    {formatCOP(FINANCIAL_SUMMARY.discountAmount)} · IVA 19%{" "}
-                    {formatCOP(FINANCIAL_SUMMARY.ivaAmount)}
+                    Subtotal {formatCOP(financialSummary.subtotal)} · Dto.{" "}
+                    {Math.round(financialSummary.discountRate * 100)}% -
+                    {formatCOP(financialSummary.discountAmount)} · IVA{" "}
+                    {Math.round(financialSummary.ivaRate * 100)}%{" "}
+                    {formatCOP(financialSummary.ivaAmount)}
                   </p>
                 </div>
                 <div className="shrink-0 sm:text-right">
                   <span className="text-gold-gradient font-mono text-2xl font-bold tabular-nums sm:text-3xl">
-                    {formatCOP(FINANCIAL_SUMMARY.total)}
+                    {formatCOP(financialSummary.total)}
                   </span>
                   <span className="block font-mono text-xs text-slate-400 tabular-nums">
                     COP · Forma de pago 50% / 50%
@@ -274,9 +262,9 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* 4 Floating KPI Metric Cards */}
+          {/* Floating KPI Metric Cards */}
           <div className="print-cols-2 mt-12 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {HERO_METRICS.map((metric, index) => {
+            {metrics.map((metric, index) => {
               const Icon = METRIC_ICONS[metric.id] ?? ShieldCheck;
               const style = ACCENT_CLASSES[metric.accent];
               return (

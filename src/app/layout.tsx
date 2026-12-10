@@ -17,9 +17,9 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Propuesta Económica Edificio Domus · Cotización #MEGA-20261978",
+  title: "MEGASEGURIDAD · Propuestas Económicas",
   description:
-    "Propuesta técnica y económica de actualización de CCTV, control de acceso facial, lectura automática de placas y plataforma HikCentral para el Edificio Domus (Bogotá) por MEGASEGURIDAD.",
+    "Plataforma de propuestas técnicas y económicas de seguridad electrónica, control de acceso facial y lectura de placas de MEGASEGURIDAD.",
   robots: {
     index: false,
     follow: false,
