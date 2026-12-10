@@ -156,8 +156,9 @@ export default function FinancialProposal() {
               </h2>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-400 sm:text-lg">
                 Revise la inversión agrupada por capítulos para toma de
-                decisiones o consulte el listado completo de los 27 ítems
-                cotizados con cantidades, precios y especificaciones técnicas.
+                decisiones o consulte el listado completo de los{" "}
+                {QUOTE_ITEMS.length} ítems cotizados con cantidades, precios y
+                especificaciones técnicas.
               </p>
             </div>
 
@@ -200,7 +201,7 @@ export default function FinancialProposal() {
                 }`}
               >
                 <Table2 className="h-4 w-4" />
-                Tabla 27 Ítems
+                Tabla {QUOTE_ITEMS.length} Ítems
                 {viewMode === "detailed" ? (
                   <motion.span
                     layoutId="finance-view-underline"
@@ -217,7 +218,7 @@ export default function FinancialProposal() {
             <div className="luxury-card flex flex-col justify-between rounded-2xl p-6">
               <div>
                 <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase sm:text-sm">
-                  Subtotal Antes de IVA (27 Ítems)
+                  Subtotal Bruto ({QUOTE_ITEMS.length} Ítems)
                 </span>
                 <div className="mt-2.5 text-2xl font-bold text-slate-100 sm:text-3xl xl:text-[1.6rem] 2xl:text-[1.95rem]">
                   <AnimatedCurrency value={FINANCIAL_SUMMARY.subtotal} />
@@ -231,11 +232,11 @@ export default function FinancialProposal() {
             <div className="luxury-card flex flex-col justify-between rounded-2xl border-[#10B981]/30 bg-gradient-to-br from-[#10B981]/10 via-[#12141D] to-[#12141D] p-6">
               <div>
                 <span className="text-xs font-semibold tracking-wider text-[#6EE7B7] uppercase sm:text-sm">
-                  Descuento 6% Antes de IVA
+                  Descuento Comercial 9% (Art. 454 E.T.)
                 </span>
                 <div className="mt-2.5 text-2xl font-bold text-[#10B981] sm:text-3xl xl:text-[1.6rem] 2xl:text-[1.95rem]">
                   <AnimatedCurrency
-                    value={Math.round(FINANCIAL_SUMMARY.discountAmount)}
+                    value={FINANCIAL_SUMMARY.discountAmount}
                     prefix="-"
                   />
                 </div>
@@ -249,26 +250,24 @@ export default function FinancialProposal() {
             <div className="luxury-card flex flex-col justify-between rounded-2xl p-6">
               <div>
                 <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase sm:text-sm">
-                  IVA (19% sobre neto)
+                  IVA (19% sobre base gravable)
                 </span>
                 <div className="mt-2.5 text-2xl font-bold text-[#38BDF8] sm:text-3xl xl:text-[1.6rem] 2xl:text-[1.95rem]">
-                  <AnimatedCurrency
-                    value={Math.round(FINANCIAL_SUMMARY.ivaAmount)}
-                  />
+                  <AnimatedCurrency value={FINANCIAL_SUMMARY.ivaAmount} />
                 </div>
               </div>
               <p className="mt-2 font-mono text-sm text-slate-400 tabular-nums">
-                Cálculo exacto: {formatCOP(FINANCIAL_SUMMARY.ivaAmount, true)}
+                Base gravable: {formatCOP(FINANCIAL_SUMMARY.discountedSubtotal)}
               </p>
             </div>
 
             <div className="luxury-card flex flex-col justify-between rounded-2xl border-[#D4AF37]/40 bg-gradient-to-br from-[#D4AF37]/15 via-[#12141D] to-[#12141D] p-6">
               <div>
                 <span className="text-xs font-bold tracking-wider text-[#F3E5AB] uppercase sm:text-sm">
-                  Inversión Total del Proyecto
+                  Total Neto a Pagar (IVA Incluido)
                 </span>
                 <div className="text-gold-gradient mt-2.5 text-2xl font-bold sm:text-3xl xl:text-[1.7rem] 2xl:text-[2.05rem]">
-                  <AnimatedCurrency value={Math.round(FINANCIAL_SUMMARY.total)} />
+                  <AnimatedCurrency value={FINANCIAL_SUMMARY.total} />
                 </div>
               </div>
               <p className="mt-2 font-mono text-sm text-slate-300 tabular-nums">
@@ -357,7 +356,7 @@ export default function FinancialProposal() {
                         Detalle Completo
                       </span>
                       <h3 className="mt-3 text-lg font-bold text-slate-50 sm:text-xl">
-                        Ver los 27 Ítems de la Cotización #
+                        Ver los {QUOTE_ITEMS.length} Ítems de la Cotización #
                         {QUOTE_METADATA.quoteNumber}
                       </h3>
                       <p className="mt-2 text-[15px] leading-relaxed text-slate-400 sm:text-base">
@@ -389,7 +388,8 @@ export default function FinancialProposal() {
                   <div className="no-print mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="relative w-full lg:max-w-sm">
                       <label htmlFor={searchInputId} className="visually-hidden">
-                        Buscar referencia o descripción en los 27 ítems
+                        Buscar referencia o descripción en los{" "}
+                        {QUOTE_ITEMS.length} ítems
                       </label>
                       <Search
                         aria-hidden="true"
@@ -419,7 +419,7 @@ export default function FinancialProposal() {
                             : "border-white/10 bg-white/[0.03] text-slate-400 hover:text-slate-200"
                         }`}
                       >
-                        Todos (27)
+                        Todos ({QUOTE_ITEMS.length})
                       </button>
                       {QUOTE_CATEGORIES.map((cat) => (
                         <button
@@ -454,7 +454,7 @@ export default function FinancialProposal() {
                         <strong className="font-mono text-slate-200">
                           {filteredItems.length}
                         </strong>{" "}
-                        de 27 ítems · Subtotal filtrado:{" "}
+                        de {QUOTE_ITEMS.length} ítems · Subtotal filtrado:{" "}
                         <strong className="font-mono text-[#F3E5AB] tabular-nums">
                           {formatCOP(filteredSubtotal)}
                         </strong>
@@ -600,11 +600,11 @@ export default function FinancialProposal() {
               )}
             </AnimatePresence>
 
-            {/* Full 27-item audit table exclusively for Executive Print / PDF */}
+            {/* Full audit table exclusively for Executive Print / PDF */}
             {viewMode === "executive" ? (
               <div className="mt-8 hidden print:block">
                 <h3 className="mb-3 text-base font-bold">
-                  Anexo Detallado — 27 Ítems Cotización #
+                  Anexo Detallado — {QUOTE_ITEMS.length} Ítems Cotización #
                   {QUOTE_METADATA.quoteNumber}
                 </h3>
                 <table className="w-full border-collapse text-left text-xs">

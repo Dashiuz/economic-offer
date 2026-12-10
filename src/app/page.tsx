@@ -31,14 +31,19 @@ export default function HomePage() {
             href="#resumen"
             className="flex shrink-0 items-center gap-3 rounded-lg py-1 focus-visible:outline-2"
           >
-            <span className="relative h-9 w-40 overflow-hidden rounded-md border border-white/10 bg-[#050608] px-1.5 sm:w-48">
-              <Image
-                src={QUOTE_METADATA.provider.logoPath}
-                alt="Seguridad Explorer / IngExpertos"
-                fill
-                sizes="192px"
-                className="object-contain"
-              />
+            <span className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#050608] px-2.5 py-1.5">
+              <span className="relative h-8 w-8 shrink-0 sm:h-9 sm:w-9">
+                <Image
+                  src={QUOTE_METADATA.provider.logoPath}
+                  alt="Logo MEGASEGURIDAD"
+                  fill
+                  sizes="36px"
+                  className="object-contain"
+                />
+              </span>
+              <span className="text-sm font-bold tracking-[0.14em] text-slate-100 uppercase sm:text-base">
+                {QUOTE_METADATA.provider.brandName}
+              </span>
             </span>
             <span className="hidden border-l border-white/12 pl-3 text-sm font-semibold tracking-wide text-slate-200 sm:inline xl:hidden 2xl:inline">
               {QUOTE_METADATA.client.building}
@@ -92,7 +97,7 @@ export default function HomePage() {
             ({QUOTE_METADATA.client.address})
           </p>
           <p>
-            Presentada por {QUOTE_METADATA.provider.legalName} ·{" "}
+            Presentada por {QUOTE_METADATA.provider.brandName} ·{" "}
             {QUOTE_METADATA.date}
           </p>
         </div>

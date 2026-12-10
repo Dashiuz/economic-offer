@@ -25,6 +25,7 @@ import {
   formatCOP,
   HERO_METRICS,
   HeroMetric,
+  QUOTE_ITEMS,
   QUOTE_METADATA,
 } from "@/data/domus-quote";
 
@@ -243,7 +244,7 @@ export default function HeroSection() {
                       </p>
                     </div>
                     <span className="shrink-0 rounded-lg border border-[#10B981]/30 bg-[#10B981]/15 px-3 py-1 font-mono text-xs font-semibold text-[#10B981] sm:text-sm">
-                      27 Ítems
+                      {QUOTE_ITEMS.length} Ítems
                     </span>
                   </div>
                 </div>
@@ -253,12 +254,12 @@ export default function HeroSection() {
               <div className="luxury-card print-keep-together flex flex-col justify-between gap-4 rounded-2xl border-[#D4AF37]/35 bg-gradient-to-r from-[#D4AF37]/12 via-[#12141D] to-[#12141D] px-6 py-5 sm:flex-row sm:items-center">
                 <div className="min-w-0 space-y-1">
                   <span className="block text-xs font-semibold tracking-wider text-[#F3E5AB] uppercase">
-                    Inversión Total con Dto. 6% (IVA Incluido)
+                    Inversión Total con Dto. 9% (IVA Incluido)
                   </span>
                   <p className="font-mono text-xs leading-relaxed text-slate-300 tabular-nums sm:text-[13px]">
-                    Subtotal {formatCOP(FINANCIAL_SUMMARY.subtotal)} · Dto. 6% -
+                    Subtotal {formatCOP(FINANCIAL_SUMMARY.subtotal)} · Dto. 9% -
                     {formatCOP(FINANCIAL_SUMMARY.discountAmount)} · IVA 19%{" "}
-                    {formatCOP(Math.round(FINANCIAL_SUMMARY.ivaAmount))}
+                    {formatCOP(FINANCIAL_SUMMARY.ivaAmount)}
                   </p>
                 </div>
                 <div className="shrink-0 sm:text-right">
@@ -266,8 +267,7 @@ export default function HeroSection() {
                     {formatCOP(FINANCIAL_SUMMARY.total)}
                   </span>
                   <span className="block font-mono text-xs text-slate-400 tabular-nums">
-                    COP · Sin dto. (50/50):{" "}
-                    {formatCOP(FINANCIAL_SUMMARY.standardTotal)}
+                    COP · Forma de pago 50% / 50%
                   </span>
                 </div>
               </div>

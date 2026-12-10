@@ -59,10 +59,30 @@ export interface BeforeAfterCase {
 export interface ScheduleWeek {
   weekNumber: number;
   title: string;
+  phaseLabel: string;
+  phaseAccent: "cyan" | "emerald" | "gold";
   startDayOffset: number;
   endDayOffset: number;
   deliverable: string;
   activities: string[];
+}
+
+export interface GanttActivity {
+  id: string;
+  label: string;
+  phase: "infraestructura" | "instalacion" | "software";
+  weeks: number[];
+}
+
+export interface ScheduleMilestone {
+  dayOffset: number;
+  label: string;
+  percentage: number;
+}
+
+export interface FacialDistributionRow {
+  location: string;
+  quantity: number;
 }
 
 export interface BuildingZone {
@@ -92,9 +112,9 @@ export interface EngineeringPillar {
 }
 
 export const QUOTE_METADATA = {
-  quoteNumber: "I-P.A.11",
-  projectTitle: "Modernización de Control de Accesos y Seguridad",
-  date: "16 de noviembre de 2026",
+  quoteNumber: "MEGA-20261978",
+  projectTitle: "Actualización de CCTV y Control de Ingresos",
+  date: "22 de noviembre de 2026",
   validityDays: 20,
   client: {
     building: "Edificio Domus",
@@ -104,17 +124,17 @@ export const QUOTE_METADATA = {
     stratum: "Estrato 6",
   },
   provider: {
-    legalName: "Seguridad Explorer LTDA / IngExpertos",
-    representative: "Rosa Coral",
-    role: "Gerente Bogotá",
-    address: "CRA 49 Nº 91-80, Bogotá D.C.",
-    phone: "3228828416",
-    phoneFormatted: "+57 300 6879980",
+    brandName: "MEGASEGURIDAD",
+    legalName: "MEGASEGURIDAD LTDA",
+    representative: "Carlos Velandia",
+    role: "Gerente General",
+    address: "Carrera 9 24 38 Oficina 27-2, Bogotá D.C.",
+    phone: "300687990 · 3212133356",
+    phoneFormatted: "300687990 · 3212133356",
     whatsappUrl:
-      "https://wa.me/573006879980?text=Hola%20Rosa%2C%20revisamos%20la%20propuesta%20I-P.A.11%20para%20el%20Edificio%20Domus%20y%20queremos%20coordinar%20los%20siguientes%20pasos.",
-    email: "gerencia.bogota@seguridadexplorer.com",
-    website: "https://www.seguridadexplorer.com",
-    logoPath: "/images/brand/ingexpertos-logo.webp",
+      "https://wa.me/573212133356?text=Hola%2C%20revisamos%20la%20propuesta%20MEGA-20261978%20para%20el%20Edificio%20Domus%20y%20queremos%20coordinar%20los%20siguientes%20pasos.",
+    email: "correspondencia@megaseguridad.co",
+    logoPath: "/images/brand/megaseguridad-logo.webp",
   },
 } as const;
 
@@ -165,7 +185,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     impactMetric:
       "No se abre un portón tan grande y pesado solo para recibir pedidos; ahora serán recibidos a través de una ventanilla que le da seguridad al conjunto y al guarda, dejando la puerta únicamente para ingresos con dimensiones grandes.",
     addedValueNote:
-      "Valor agregado IngExpertos: la gestión y adecuación de la ventanilla la realizará IngExpertos sin costo adicional.",
+      "Valor agregado MEGASEGURIDAD: la gestión y adecuación de la ventanilla la realizará MEGASEGURIDAD sin costo adicional.",
     beforeImage: "/images/before-after/domicilios-before.webp",
     afterImage: "/images/before-after/domicilios-after.webp",
     beforeAlt: "Recepción actual del Edificio Domus con buzón de madera y cableado expuesto",
@@ -457,7 +477,7 @@ export const QUOTE_ITEMS: QuoteItem[] = [
   },
   {
     id: 4,
-    ref: "DS-K4H255S + DS-K4H255-LZ",
+    ref: "DS-K4H255S + DS-K4H255LZ",
     description: "Chapa magnética 600 Lbs (272 Kg) con soporte L/Z original Hikvision",
     quantity: 5,
     unitPrice: 103883,
@@ -482,8 +502,8 @@ export const QUOTE_ITEMS: QuoteItem[] = [
     ref: "DS-UPS3000-X",
     description: "UPS 3000 VA / 1800 W, pantalla LCD, protección sobrecarga, 6 tomas NEMA",
     quantity: 2,
-    unitPrice: 1465290,
-    totalPrice: 2930580,
+    unitPrice: 1318761,
+    totalPrice: 2637522,
     category: "infraestructura-ups",
     imagePath: "/images/products/ups-3kva.webp",
     datasheetLabel: "Ficha Técnica UPS 3KVA",
@@ -530,7 +550,8 @@ export const QUOTE_ITEMS: QuoteItem[] = [
   {
     id: 10,
     ref: "WD60PURZ",
-    description: 'Disco duro 6TB Western Digital Purple SATA 3.5" especial para videovigilancia',
+    description:
+      'Disco duro 6TB Western Digital Purple SATA 3.5" especial para almacenamiento y respaldo de registros de control de acceso y LPR',
     quantity: 1,
     unitPrice: 1312200,
     totalPrice: 1312200,
@@ -539,21 +560,21 @@ export const QUOTE_ITEMS: QuoteItem[] = [
   },
   {
     id: 11,
-    ref: "DS-K1T344MBFWX-E1",
-    description: "Terminal Reconocimiento Facial IP65, WiFi/PoE, 3.000 rostros, 3.000 huellas/tarjetas",
+    ref: "DS-K1T342MFWX-E1",
+    description:
+      "Terminal Reconocimiento Facial IP65, WiFi/PoE, 1.500 rostros, 3.000 huellas/tarjetas",
     quantity: 14,
     unitPrice: 720292,
     totalPrice: 10084088,
     category: "biometria-acceso",
     imagePath: "/images/products/terminal-facial.webp",
-    datasheetLabel: "Ficha Técnica Terminal Facial",
-    datasheetUrl: "/specs/ds-k1t344mbfwx-e1.pdf",
     highlight: true,
   },
   {
     id: 12,
     ref: "HikCentral-P-VSS/Base",
-    description: "Licencia Base HikCentral Professional para videovigilancia (0CH base)",
+    description:
+      "Licencia Base HikCentral Professional para plataforma base para gestión de control de acceso y LPR (0CH base)",
     quantity: 1,
     unitPrice: 314925,
     totalPrice: 314925,
@@ -593,15 +614,13 @@ export const QUOTE_ITEMS: QuoteItem[] = [
   },
   {
     id: 16,
-    ref: "DS-7616NXI-K2/16P VPro",
+    ref: "DS-7616NI-Q2/16P",
     description: "Videograbador NVR 8MP (4K) / 16 Canales IP / 16 Puertos PoE+ (150W) / H.265+",
     quantity: 1,
     unitPrice: 1513701,
     totalPrice: 1513701,
     category: "lpr-videovigilancia",
     imagePath: "/images/products/nvr-16ch.webp",
-    datasheetLabel: "Ficha Técnica NVR 4K",
-    datasheetUrl: "/specs/ds-7616nxi-k2-16p-vpro.pdf",
     highlight: true,
   },
   {
@@ -647,7 +666,7 @@ export const QUOTE_ITEMS: QuoteItem[] = [
   },
   {
     id: 21,
-    ref: "B-LOCK BL-ILO3",
+    ref: "B-LOCK BL-IL03",
     description: "Tarjeta de esclusa control de acceso para 3 puertas",
     quantity: 1,
     unitPrice: 378965,
@@ -658,7 +677,7 @@ export const QUOTE_ITEMS: QuoteItem[] = [
   {
     id: 22,
     ref: "DC6085L",
-    description: "Brazo hidráulico cierrapuertas para puertas de 60 a 85 kg (<1100mm)",
+    description: "Brazo hidráulico cierrapuertas para puertas de 100 a 120 kls",
     quantity: 6,
     unitPrice: 98415,
     totalPrice: 590490,
@@ -678,7 +697,7 @@ export const QUOTE_ITEMS: QuoteItem[] = [
   {
     id: 24,
     ref: "DHI-LM32-F200N",
-    description: 'Monitor Industrial LED 32" Full HD (1920x1080), HDMI/VGA/USB, operación 24/7',
+    description: 'Monitor Industrial LED 32" Full HD (1920x1080), HDMI/VGA/USB',
     quantity: 1,
     unitPrice: 787878,
     totalPrice: 787878,
@@ -688,7 +707,7 @@ export const QUOTE_ITEMS: QuoteItem[] = [
   },
   {
     id: 25,
-    ref: "LY-CM200",
+    ref: "LYCM200",
     description: "Contacto magnético cableado liviano para puerta/esclusa",
     quantity: 5,
     unitPrice: 6561,
@@ -698,22 +717,12 @@ export const QUOTE_ITEMS: QuoteItem[] = [
   },
   {
     id: 26,
-    ref: "Cable Dúplex 2x12 x 100m",
-    description: "Rollo cable dúplex 2x12 x 100 metros para alimentación eléctrica",
-    quantity: 1,
-    unitPrice: 78732,
-    totalPrice: 78732,
-    category: "infraestructura-ups",
-    imagePath: "/images/products/cable-duplex.webp",
-  },
-  {
-    id: 27,
     ref: "PORTÁTIL",
     description:
       'DELL PRO-15 PV15250. Intel Core i7 1355U, 16GB DDR5, 512GB SSD, Pantalla 15,6" FHD HDMI, Windows 11 Profesional (Licencia Windows 11 Pro 64 Bits)',
     quantity: 2,
-    unitPrice: 4290000,
-    totalPrice: 8580000,
+    unitPrice: 3528985,
+    totalPrice: 7057969,
     category: "hikcentral-control",
     imagePath: "/images/products/portatil-dell.webp",
     highlight: true,
@@ -721,166 +730,203 @@ export const QUOTE_ITEMS: QuoteItem[] = [
 ];
 
 export const FINANCIAL_SUMMARY = {
-  subtotal: 60593946,
-  discountRate: 0.06,
-  discountAmount: 3635636.76,
-  discountedSubtotal: 56958309.24,
+  subtotal: 58700125,
+  discountRate: 0.09,
+  discountAmount: 5283011,
+  discountedSubtotal: 53417114,
   ivaRate: 0.19,
-  ivaAmount: 10822078.7556,
-  total: 67780387.9956,
-  standardIvaAmount: 11512849.74,
-  standardTotal: 72106795.74,
-  totalSavings: 4326407.7444,
-  advance50Percent: 36053397.87,
-  balance50Percent: 36053397.87,
-  advance70Percent: 47446271.59692,
-  balance30Percent: 20334116.39868,
+  ivaAmount: 10149252,
+  total: 63566366,
+  grossTotalWithoutDiscount: 69853149,
+  totalSavings: 6286783,
+  advance50Percent: 31783183,
+  balance50Percent: 31783183,
 } as const;
 
 export const CLARIFICATIONS = {
-  priorityLabel: "PRIORIDAD PARA EL CONSEJO",
+  priorityLabel: "ACLARACIONES CONTRACTUALES Y OPERATIVAS",
   items: [
     {
       number: 1,
-      text: "No se pederá el descuento por pronto pago (6 % antes de IVA) siempre y cuando se cancele el 70% de total del proyecto",
+      text: "Descuento comercial del 9,0% (-$5.283.011) aplicado antes de liquidar el IVA (Art. 454 E.T.), determinando una base gravable de $53.417.114 y un total neto de $63.566.366 IVA incluido bajo esquema de pago 50% anticipo / 50% contraentrega.",
+    },
+    {
+      number: 2,
+      text: "Delimitación de alcance técnico (Cláusula 6): MEGASEGURIDAD suministra, instala y deja totalmente operativa la plataforma de control de acceso peatonal y vehicular; la operación, monitoreo y gestión de videovigilancia corresponden de manera exclusiva a la empresa de seguridad y vigilancia privada contratada por la copropiedad.",
+    },
+    {
+      number: 3,
+      text: "Jornadas de registro para residentes: se realizarán 3 jornadas de 4 horas cada una empezando el viernes 11 de diciembre de 2026; las fechas de las siguientes jornadas serán definidas por el Consejo según la aceptación y cumplimiento de los residentes en la primera jornada.",
+    },
+    {
+      number: 4,
+      text: "Coordinación de fin de año: las jornadas de trabajo deberán coordinarse previamente con la administración, teniendo en cuenta los días festivos y las restricciones propias de la temporada de fin de año.",
     },
   ],
 } as const;
 
 export const COMMERCIAL_TERMS = {
-  paymentOptions: [
-    {
-      id: "estandar-50-50",
-      badge: "50% / 50%",
-      title: "Modalidad Estándar (Sin Descuento)",
-      subtitle: "Mantiene los valores oficiales sin descuento del 6% antes de IVA",
-      hasDiscount: false,
-      totalAmount: FINANCIAL_SUMMARY.standardTotal,
-      ivaAmount: FINANCIAL_SUMMARY.standardIvaAmount,
-      phases: [
-        {
-          step: "01",
-          percentage: "50%",
-          title: "Anticipo para Inicio de Obra",
-          amount: FINANCIAL_SUMMARY.advance50Percent,
-          note: "Aplica para valores mayores a $500.000 antes de IVA (pago del 50% del total del proyecto). Activa la compra de equipos y el cronograma.",
-        },
-        {
-          step: "02",
-          percentage: "50%",
-          title: "Saldo Contraentrega a Satisfacción",
-          amount: FINANCIAL_SUMMARY.balance50Percent,
-          note: "El 50% restante se paga a contraentrega al finalizar la instalación, activar el sistema en portería y aprobar las pruebas.",
-        },
-      ],
+  paymentScheme: {
+    badge: "50% / 50% · DTO. 9.0%",
+    title: "Esquema de Forma de Pago (50% / 50%)",
+    subtitle: "Descuento comercial del 9,0% aplicado antes de IVA (Art. 454 E.T.)",
+    taxNote:
+      "El descuento comercial (-$5.283.011, equivalente al 9,0% del subtotal bruto) se aplica antes de liquidar el IVA, determinando una base gravable de $53.417.114 y un IVA del 19% de $10.149.252, para un valor total neto de $63.566.366 IVA incluido.",
+    bankAccount: {
+      bank: "BANCO DE OCCIDENTE",
+      accountType: "Cuenta Corriente",
+      accountNumber: "8600721157",
+      holder: "MEGASEGURIDAD LTDA",
     },
-    {
-      id: "pronto-pago-70-30",
-      badge: "70% / 30% · DTO. 6%",
-      title: "Modalidad Pronto Pago (Descuento 6%)",
-      subtitle: "Descuento del 6% antes de IVA aplicado al subtotal oficial",
-      hasDiscount: true,
-      discountAmount: FINANCIAL_SUMMARY.discountAmount,
-      discountedSubtotal: FINANCIAL_SUMMARY.discountedSubtotal,
-      ivaAmount: FINANCIAL_SUMMARY.ivaAmount,
-      totalAmount: FINANCIAL_SUMMARY.total,
-      savingsAmount: FINANCIAL_SUMMARY.totalSavings,
-      phases: [
-        {
-          step: "01",
-          percentage: "70%",
-          title: "Anticipo Pronto Pago para Inicio",
-          amount: FINANCIAL_SUMMARY.advance70Percent,
-          note: "Cancelando el 70% del total del proyecto se conserva el descuento por pronto pago del 6% antes de IVA.",
-        },
-        {
-          step: "02",
-          percentage: "30%",
-          title: "Saldo Contraentrega a Satisfacción",
-          amount: FINANCIAL_SUMMARY.balance30Percent,
-          note: "El 30% restante se cancela a contraentrega al finalizar la instalación, activar el sistema y aprobar las pruebas.",
-        },
-      ],
-    },
-  ],
+    phases: [
+      {
+        step: "01",
+        percentage: "50%",
+        title: "Primer Pago — Anticipo de Inicio",
+        amount: FINANCIAL_SUMMARY.advance50Percent,
+        note: "El proyecto dará inicio únicamente con la firma del contrato y el pago del 50% del valor total neto mediante transferencia o consignación a la cuenta corriente de MEGASEGURIDAD LTDA.",
+      },
+      {
+        step: "02",
+        percentage: "50%",
+        title: "Segundo Pago — Saldo Contraentrega",
+        amount: FINANCIAL_SUMMARY.balance50Percent,
+        note: "El 50% restante se pagará al terminar la obra contra suscripción del acta de entrega y recibo a satisfacción.",
+      },
+    ],
+  },
   warranty: {
     duration: "Equipos 2 Años · Instalación 1 Año",
     description:
-      "Los equipos suministrados cuentan con garantía por dos (2) años de fábrica (Hikvision) y garantía de instalaciones / mano de obra por un (1) año, contados a partir de su entrega a satisfacción del cliente.",
+      "Garantía de dos (2) años sobre los equipos suministrados y un (1) año sobre la instalación y mano de obra a partir de la entrega a satisfacción.",
     exclusions:
-      "La garantía no incluye daños por fluctuaciones eléctricas ni manipulación de equipos por parte de terceros sin previa autorización de Seguridad Explorer LTDA y/o IngExpertos.",
+      "No cubre daños por fluctuaciones eléctricas ni por manipulación de equipos por parte de terceros sin previa autorización de MEGASEGURIDAD LTDA.",
   },
   validity: {
     days: 20,
     description:
-      "El saldo se paga a contraentrega. Esta cotización tiene una validez de veinte (20) días calendario a partir de la fecha de envío.",
+      "Esta cotización tiene una validez de veinte (20) días calendario a partir del 22/11/2026.",
   },
-  rawLegalNote:
-    "El proyecto dará inicio con el pago de anticipo del 50% (modalidad estándar sin descuento) o del 70% (modalidad pronto pago con descuento del 6% antes de IVA, aplica para valores mayores a $500.000 antes de IVA). El saldo a contraentrega. Esta cotización tiene una validez de 20 días a partir de la fecha de envío. Equipos suministrados cuentan con garantía por dos años (Hikvision) y garantía de instalaciones por 1 año a partir de su entrega a satisfacción del cliente. Garantía no incluye daños por fluctuaciones eléctricas ni manipulación de equipos por parte de terceros, sin previa autorización de Seguridad Explorer LTDA y/o IngExpertos.",
+  scopeDelimitation: {
+    title: "Delimitación de Alcance Técnico (Cláusula 6)",
+    description:
+      "MEGASEGURIDAD suministra, instala y deja totalmente operativa la plataforma de control de acceso peatonal y vehicular; la operación, monitoreo y gestión de videovigilancia corresponden de manera exclusiva a la empresa de seguridad y vigilancia privada contratada por la copropiedad.",
+  },
 } as const;
 
 export const IMPLEMENTATION_SCHEDULE = {
   totalWeeks: 4,
   totalDays: 28,
-  defaultStartDate: "2026-11-16",
+  defaultStartDate: "2026-12-10",
   introNote:
-    "La implementación toma 4 semanas calendario. Una vez reunida toda la documentación de inicio, se comenzará el proceso de compra de equipos y el avance paulatino de la instalación según el cronograma.",
+    "Implementación en 4 semanas calendario (10 de diciembre de 2026 al 6 de enero de 2027) para los 14 dispositivos faciales, 2 cámaras ANPR, cámara y ventana de domiciliarios, software y capacitación.",
   storageNote:
     "Entregaremos los equipos y materiales al edificio, el cual debe disponer de un área segura y controlada donde puedan permanecer resguardados mientras se ejecuta la instalación.",
+  timeDistribution: [
+    { label: "Infraestructura", percentage: 50, accent: "cyan" as const },
+    { label: "Instalación", percentage: 25, accent: "emerald" as const },
+    { label: "Software y entrega", percentage: 25, accent: "gold" as const },
+  ],
+  ganttActivities: [
+    { id: "trazado", label: "Trazado y definición de rutas", phase: "infraestructura", weeks: [1] },
+    { id: "tuberia", label: "Instalación de tubería y canalización", phase: "infraestructura", weeks: [1, 2] },
+    { id: "cajas", label: "Instalación de cajas de paso", phase: "infraestructura", weeks: [1, 2] },
+    { id: "utp", label: "Tendido de cableado UTP", phase: "infraestructura", weeks: [1, 2] },
+    { id: "switches", label: "Conexión de switches Gigabit de 8 puertos", phase: "infraestructura", weeks: [2] },
+    { id: "conectividad", label: "Pruebas de conectividad", phase: "infraestructura", weeks: [2] },
+    { id: "faciales", label: "Instalación de 14 dispositivos faciales", phase: "instalacion", weeks: [3] },
+    { id: "anpr", label: "Instalación de 2 cámaras ANPR", phase: "instalacion", weeks: [3] },
+    { id: "software", label: "Instalación del software", phase: "software", weeks: [4] },
+    { id: "integracion", label: "Configuración e integración", phase: "software", weeks: [4] },
+    { id: "funcionamiento", label: "Pruebas de funcionamiento", phase: "software", weeks: [4] },
+    { id: "capacitacion", label: "Capacitación del personal", phase: "software", weeks: [4] },
+    { id: "entrega", label: "Puesta en marcha y entrega", phase: "software", weeks: [4] },
+  ] as GanttActivity[],
+  milestones: [
+    { dayOffset: 6, label: "Avance de infraestructura", percentage: 25 },
+    { dayOffset: 13, label: "Finalización de infraestructura", percentage: 50 },
+    { dayOffset: 20, label: "Instalación de dispositivos faciales y cámaras ANPR", percentage: 75 },
+    { dayOffset: 27, label: "Puesta en marcha, capacitación y entrega", percentage: 100 },
+  ] as ScheduleMilestone[],
+  milestonesFootnote:
+    "Porcentajes referenciales del tiempo programado; no corresponden al avance físico certificado ni al valor económico del contrato.",
+  facialDistribution: [
+    { location: "Ingreso y salida vehicular", quantity: 4 },
+    { location: "Ingreso principal", quantity: 3 },
+    { location: "Puertas tipo espejo", quantity: 2 },
+    { location: "Ascensores Sótano", quantity: 2 },
+    { location: "Puertas auxiliares", quantity: 3 },
+  ] as FacialDistributionRow[],
+  generalConsiderations: [
+    "El cronograma contempla cuatro semanas calendario consecutivas y está sujeto a la disponibilidad de las áreas de intervención, autorizaciones de ingreso, coordinación con la administración del Edificio Domus y condiciones técnicas existentes.",
+    "Las jornadas de trabajo deberán coordinarse previamente con la administración, teniendo en cuenta los días festivos y las restricciones de fin de año. La instalación de las dos cámaras ANPR se programa en la tercera semana, junto con los dispositivos faciales.",
+    "La programación de la entrega definitiva está condicionada a la disponibilidad de los equipos, la infraestructura habilitada y la validación de las pruebas de funcionamiento.",
+  ],
   startRequirements: [
     "Contrato firmado.",
     "Otro sí firmado.",
     "Aceptación de la propuesta económica adjunta.",
     "Habeas Data impreso de las personas que se van a enrolar.",
-    "Pago del anticipo del proyecto (50% en modalidad estándar o 70% para descuento del 6% por pronto pago).",
+    "Pago del anticipo del proyecto (50% del valor total neto para inicio de obra).",
   ],
   weeks: [
     {
       weekNumber: 1,
-      title: "Compra, Recibo y Organización de Equipos",
+      title: "Trazado de Rutas y Canalización Inicial",
+      phaseLabel: "Fase 1 · Infraestructura",
+      phaseAccent: "cyan",
       startDayOffset: 0,
       endDayOffset: 6,
-      deliverable: "Acta semanal de avance #1 e inventario en sitio",
+      deliverable: "Avance de infraestructura (Hito 25%)",
       activities: [
-        "Verificación de los 5 requisitos de inicio y aprobación de la hoja de ruta de actividades.",
-        "Compra, recibo y organización de equipos y elementos requeridos para la infraestructura.",
-        "Entrega e ingreso de equipos y materiales al área segura y controlada asignada por el edificio.",
+        "Inspección, trazado y definición de rutas de telecomunicaciones.",
+        "Inicio de instalación de tubería, canalizaciones y cajas de paso.",
+        "Inicio de tendido de cableado estructurado UTP por las rutas habilitadas.",
       ],
     },
     {
       weekNumber: 2,
-      title: "Infraestructura, Cableado y Adecuación de Ventanilla",
+      title: "Cableado UTP, Switches Gigabit y Conectividad",
+      phaseLabel: "Fase 1 · Infraestructura",
+      phaseAccent: "cyan",
       startDayOffset: 7,
       endDayOffset: 13,
-      deliverable: "Acta semanal de avance #2 y ventanilla adecuada",
+      deliverable:
+        "Infraestructura de telecomunicaciones instalada, organizada y operativa para la conexión de equipos (Hito 50%)",
       activities: [
-        "Tendido de tubería metálica EMT, cableado 100% cobre e instalación de distribuidores de red en sótanos y recepción.",
-        "Adecuación de la ventanilla segura de domicilios realizada por IngExpertos como valor agregado (una vez aprobada la hoja de ruta).",
-        "Preparación de bases eléctricas y puntos de fijación para puertas y pedestales existentes.",
+        "Continuación de tendido de cableado estructurado UTP e identificación, organización y terminación de puntos de red.",
+        "Instalación y conexión de switches Gigabit Ethernet de 8 puertos.",
+        "Verificación de continuidad, enlaces y conectividad de red.",
       ],
     },
     {
       weekNumber: 3,
-      title: "Montaje de Equipos, Ciberseguridad y Registro Inicial",
+      title: "Montaje de 14 Faciales, 2 Cámaras ANPR y Ventana de Domicilios",
+      phaseLabel: "Fase 2 · Instalación",
+      phaseAccent: "emerald",
       startDayOffset: 14,
       endDayOffset: 20,
-      deliverable: "Acta semanal de avance #3 y jornadas 1 y 2 de registro",
+      deliverable:
+        "14 dispositivos faciales, 2 cámaras ANPR, cámara para visitantes y ventana de domiciliarios instalados y conectados (Hito 75%)",
       activities: [
-        "Instalación de los 14 lectores faciales, protectores metálicos, electroimanes, brazos hidráulicos, esclusa, botones sin contacto/emergencia y cámaras de placas.",
-        "Montaje del puesto de portería (monitores, portátil, grabador NVR y plantas UPS) y aplicación del protocolo de ciberseguridad (último firmware estable y cambio total de contraseñas de fábrica).",
-        "Realización de las Jornadas 1 y 2 de registro facial (4 horas cada una) para residentes que tengan su Habeas Data impreso al día.",
+        "Montaje, conexión eléctrica y conexión de red de los 14 dispositivos de reconocimiento facial según distribución por puntos de control.",
+        "Instalación, orientación y conexión de las 2 cámaras ANPR, así como pruebas preliminares de comunicación y funcionamiento.",
+        "Instalación de cámara para domiciliarios y visitantes, y diseño e implementación de ventana para domiciliarios.",
       ],
     },
     {
       weekNumber: 4,
-      title: "Registro Final, Capacitación y Entrega del Proyecto",
+      title: "Software, Integración, Capacitación y Puesta en Marcha",
+      phaseLabel: "Fase 3 · Software y Entrega",
+      phaseAccent: "gold",
       startDayOffset: 21,
       endDayOffset: 27,
-      deliverable: "Acta de entrega final #4 y carpeta técnica completa",
+      deliverable:
+        "Sistema de control de acceso configurado, integrado y operativo, con el personal designado capacitado (Hito 100%)",
       activities: [
-        "Jornada 3 de registro facial (4 horas) con capacitación en la última jornada a la administración y al equipo de seguridad para realizar registros posteriores.",
-        "Dos sesiones de capacitación técnica formal (personal de vigilancia y administración) y pruebas integrales de alertas en pantalla y relés.",
-        "Entrega de planos récord (as-built), manuales de usuario, licenciamiento HikCentral a nombre del Edificio Domus, sobre sellado con claves y fichas técnicas de fábrica.",
+        "Instalación del software de administración, configuración e integración de dispositivos faciales y cámaras ANPR, y parametrización de perfiles, permisos y horarios.",
+        "Pruebas integrales de funcionamiento y verificación de registros y eventos de acceso.",
+        "Capacitación al personal administrativo y de seguridad designado por el Edificio Domus, puesta en marcha definitiva y entrega formal del proyecto.",
       ],
     },
   ] as ScheduleWeek[],
@@ -888,17 +934,17 @@ export const IMPLEMENTATION_SCHEDULE = {
     enrollmentSessions: {
       title: "3 Jornadas de Registro (4 horas c/u)",
       description:
-        "Se realizarán 3 jornadas de 4 horas para registrar a las personas que tengan su Habeas Data impreso al día; en la última jornada se capacitará a la administración y al equipo de seguridad para realizar sus registros posteriores. Cada semana se entregará acta de avance.",
+        "Se realizarán 3 jornadas de registro para los residentes de 4 horas cada una, empezando el viernes 11 de diciembre de 2026. Se dejará espacio para que el Consejo decida las fechas de las siguientes jornadas según la aceptación y cumplimiento de los residentes en la primera jornada; en la última jornada se capacitará a la administración y al equipo de seguridad.",
     },
     addedValueWindow: {
       title: "Adecuación de Ventanilla (Valor Agregado)",
       description:
-        "IngExpertos realizará la gestión y adecuación de la ventanilla de domicilios como valor agregado sin costo adicional, una vez sea aprobada la hoja de ruta de actividades.",
+        "MEGASEGURIDAD realizará la gestión y adecuación de la ventanilla de domicilios como valor agregado sin costo adicional, dentro de la programación del cronograma.",
     },
     cybersecurity: {
       title: "Compromiso de Ciberseguridad por Escrito",
       description:
-        "IngExpertos asume por escrito la instalación de la última versión estable de firmware en todos los dispositivos, el cambio total de contraseñas de fábrica por claves robustas entregadas en sobre sellado a la administración y revisiones periódicas de actualización durante la garantía.",
+        "MEGASEGURIDAD asume por escrito la instalación de la última versión estable de firmware en todos los dispositivos, el cambio total de contraseñas de fábrica por claves robustas entregadas en sobre sellado a la administración y revisiones periódicas de actualización durante la garantía.",
     },
     postSaleSupport: {
       title: "Soporte Técnico Posventa Preferencial",

@@ -157,11 +157,37 @@ dialog::backdrop {
 /* Responsive data table with container query stacked fallback */
 .quote-table-region {
   container-type: inline-size;
-  overflow-x: auto;
+  overflow: auto;
   max-inline-size: 100%;
+  max-block-size: min(72vh, 720px);
+}
+
+@container (width >= 680px) {
+  .quote-responsive-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .quote-responsive-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #0d1018;
+  }
+
+  .quote-responsive-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: #10121b;
+  }
 }
 
 @container (width < 680px) {
+  .quote-table-region {
+    max-block-size: none;
+  }
+
   .quote-responsive-table,
   .quote-responsive-table thead,
   .quote-responsive-table tbody,
@@ -353,6 +379,12 @@ details.domus-accordion[open] .accordion-chevron {
     border: 1px solid #0f172a !important;
   }
 
+  .print-gantt-bar {
+    background: #0f172a !important;
+    background-image: none !important;
+    border: 1px solid #0f172a !important;
+  }
+
   /* High-contrast readable dark inks on white paper */
   main *,
   footer * {
@@ -447,7 +479,13 @@ details.domus-accordion[open] .accordion-chevron {
   .quote-table-region {
     container-type: normal !important;
     overflow: visible !important;
+    max-block-size: none !important;
     border-color: #cbd5e1 !important;
+  }
+
+  .quote-responsive-table thead,
+  .quote-responsive-table tbody th {
+    position: static !important;
   }
 
   table {

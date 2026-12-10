@@ -1,10 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion, MotionConfig } from "framer-motion";
 import {
   CalendarCheck2,
-  Globe,
+  Check,
+  Copy,
+  FileCheck2,
+  Landmark,
   Mail,
   MapPin,
   MessageCircle,
@@ -16,14 +20,31 @@ import {
 } from "lucide-react";
 import {
   COMMERCIAL_TERMS,
+  FINANCIAL_SUMMARY,
   formatCOP,
   QUOTE_METADATA,
 } from "@/data/domus-quote";
 
 export default function CommercialTerms() {
+  const [copiedAccount, setCopiedAccount] = useState(false);
+
   const handlePrint = () => {
     window.print();
   };
+
+  const handleCopyAccount = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        COMMERCIAL_TERMS.paymentScheme.bankAccount.accountNumber
+      );
+      setCopiedAccount(true);
+      window.setTimeout(() => setCopiedAccount(false), 2200);
+    } catch {
+      setCopiedAccount(false);
+    }
+  };
+
+  const scheme = COMMERCIAL_TERMS.paymentScheme;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -49,133 +70,153 @@ export default function CommercialTerms() {
             </span>
           </motion.div>
 
-          {/* Payment Options Comparison Cards (50/50 Standard vs 70/30 with 6% Discount) */}
-          <div className="print-cols-2 mt-8 grid items-stretch gap-6 lg:grid-cols-2">
-            {COMMERCIAL_TERMS.paymentOptions.map((option, idx) => (
-              <motion.article
-                key={option.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.5,
-                  delay: idx * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className={`luxury-card print-keep-together flex h-full flex-col justify-between rounded-3xl p-6 sm:p-8 ${
-                  option.hasDiscount
-                    ? "border-[#D4AF37]/40 bg-gradient-to-br from-[#D4AF37]/10 via-[#12141D] to-[#12141D]"
-                    : ""
-                }`}
-              >
+          {/* Single Mandatory 50/50 Payment Scheme Card + Tax Transparency + Bank Account */}
+          <motion.article
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="luxury-card print-keep-together mt-8 rounded-3xl border-[#D4AF37]/40 bg-gradient-to-br from-[#D4AF37]/10 via-[#12141D] to-[#12141D] p-6 sm:p-8"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/35 bg-[#D4AF37]/15 text-[#F3E5AB]">
+                  <Wallet className="h-5 w-5" />
+                </span>
                 <div>
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
-                          option.hasDiscount
-                            ? "border-[#D4AF37]/35 bg-[#D4AF37]/15 text-[#F3E5AB]"
-                            : "border-white/15 bg-white/[0.05] text-slate-200"
-                        }`}
-                      >
-                        <Wallet className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-50 sm:text-xl">
-                          {option.title}
-                        </h3>
-                        <p className="text-sm text-slate-400">
-                          {option.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                    <span
-                      className={`shrink-0 rounded-full border px-3.5 py-1 font-mono text-xs font-bold sm:text-sm ${
-                        option.hasDiscount
-                          ? "border-[#10B981]/40 bg-[#10B981]/15 text-[#6EE7B7]"
-                          : "border-white/15 bg-white/[0.05] text-slate-200"
-                      }`}
-                    >
-                      {option.badge}
-                    </span>
-                  </div>
-
-                  {/* Option Summary Strip */}
-                  <div
-                    className={`mt-5 flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border px-4 py-3.5 ${
-                      option.hasDiscount
-                        ? "border-[#D4AF37]/30 bg-[#090A0F]/70"
-                        : "border-white/10 bg-[#090A0F]/65"
-                    }`}
-                  >
-                    <div>
-                      <span className="block text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                        {option.hasDiscount
-                          ? "Total con descuento 6% (IVA incluido)"
-                          : "Total del proyecto sin descuento (IVA incluido)"}
-                      </span>
-                      <span className="mt-0.5 block font-mono text-xs text-slate-300 tabular-nums">
-                        {option.hasDiscount
-                          ? `Dto. 6%: -${formatCOP(option.discountAmount)} · Ahorro con IVA: ${formatCOP(option.savingsAmount)}`
-                          : `Subtotal $ 60.593.946 · IVA 19% ${formatCOP(option.ivaAmount)}`}
-                      </span>
-                    </div>
-                    <span
-                      className={`font-mono text-xl font-bold tabular-nums sm:text-2xl ${
-                        option.hasDiscount
-                          ? "text-gold-gradient"
-                          : "text-slate-100"
-                      }`}
-                    >
-                      {formatCOP(option.totalAmount)}
-                    </span>
-                  </div>
+                  <h3 className="text-xl font-bold text-slate-50 sm:text-2xl">
+                    {scheme.title}
+                  </h3>
+                  <p className="mt-0.5 text-sm text-slate-400 sm:text-base">
+                    {scheme.subtitle}
+                  </p>
                 </div>
+              </div>
 
-                {/* Two Payment Milestones */}
-                <div className="print-cols-2 mt-5 grid gap-4 sm:grid-cols-2">
-                  {option.phases.map((phase) => (
-                    <div
-                      key={phase.step}
-                      className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#090A0F]/65 p-5"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-xs font-semibold text-[#38BDF8] sm:text-sm">
-                            PAGO {phase.step}
-                          </span>
-                          <span
-                            className={`rounded-lg px-3 py-0.5 font-mono text-sm font-bold ${
-                              option.hasDiscount
-                                ? "bg-[#D4AF37]/15 text-[#F3E5AB]"
-                                : "bg-white/[0.08] text-slate-200"
-                            }`}
-                          >
-                            {phase.percentage}
-                          </span>
-                        </div>
-                        <h4 className="mt-3 text-base font-bold text-slate-100">
-                          {phase.title}
-                        </h4>
-                        <p
-                          className={`mt-2 font-mono text-xl font-bold tabular-nums sm:text-2xl ${
-                            option.hasDiscount
-                              ? "text-[#F3E5AB]"
-                              : "text-slate-100"
-                          }`}
-                        >
-                          {formatCOP(phase.amount)}
-                        </p>
-                      </div>
-                      <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                        {phase.note}
-                      </p>
+              <div className="flex flex-col items-start gap-1 sm:items-end">
+                <span className="rounded-full border border-[#10B981]/40 bg-[#10B981]/15 px-3.5 py-1 font-mono text-xs font-bold text-[#6EE7B7] sm:text-sm">
+                  {scheme.badge}
+                </span>
+                <span className="text-gold-gradient font-mono text-2xl font-bold tabular-nums sm:text-3xl">
+                  {formatCOP(FINANCIAL_SUMMARY.total)}
+                </span>
+              </div>
+            </div>
+
+            {/* Tax Transparency Strip (Art. 454 E.T.) */}
+            <div className="mt-5 rounded-2xl border border-[#D4AF37]/30 bg-[#090A0F]/70 px-4 py-3.5 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-300 tabular-nums sm:text-sm">
+                <span>
+                  Subtotal bruto:{" "}
+                  <strong className="text-slate-100">
+                    {formatCOP(FINANCIAL_SUMMARY.subtotal)}
+                  </strong>
+                </span>
+                <span>
+                  Dto. 9,0%:{" "}
+                  <strong className="text-[#10B981]">
+                    -{formatCOP(FINANCIAL_SUMMARY.discountAmount)}
+                  </strong>
+                </span>
+                <span>
+                  Base gravable:{" "}
+                  <strong className="text-slate-100">
+                    {formatCOP(FINANCIAL_SUMMARY.discountedSubtotal)}
+                  </strong>
+                </span>
+                <span>
+                  IVA 19%:{" "}
+                  <strong className="text-[#38BDF8]">
+                    {formatCOP(FINANCIAL_SUMMARY.ivaAmount)}
+                  </strong>
+                </span>
+                <span>
+                  Total neto:{" "}
+                  <strong className="text-[#F3E5AB]">
+                    {formatCOP(FINANCIAL_SUMMARY.total)}
+                  </strong>
+                </span>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                {scheme.taxNote}
+              </p>
+            </div>
+
+            {/* Two 50% Payment Milestones */}
+            <div className="print-cols-2 mt-5 grid gap-4 md:grid-cols-2">
+              {scheme.phases.map((phase) => (
+                <div
+                  key={phase.step}
+                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#090A0F]/65 p-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-[#38BDF8] sm:text-sm">
+                        PAGO {phase.step}
+                      </span>
+                      <span className="rounded-lg bg-[#D4AF37]/15 px-3 py-0.5 font-mono text-sm font-bold text-[#F3E5AB]">
+                        {phase.percentage}
+                      </span>
                     </div>
-                  ))}
+                    <h4 className="mt-3 text-base font-bold text-slate-100 sm:text-lg">
+                      {phase.title}
+                    </h4>
+                    <p className="mt-2 font-mono text-2xl font-bold text-[#F3E5AB] tabular-nums sm:text-3xl">
+                      {formatCOP(phase.amount)}
+                    </p>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                    {phase.note}
+                  </p>
                 </div>
-              </motion.article>
-            ))}
-          </div>
+              ))}
+            </div>
+
+            {/* Bank Account Bar with Copy Button */}
+            <div className="mt-5 flex flex-col justify-between gap-4 rounded-2xl border border-[#38BDF8]/30 bg-[#090A0F]/75 px-5 py-4 sm:flex-row sm:items-center">
+              <div className="flex items-start gap-3 sm:items-center">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/30 bg-[#38BDF8]/12 text-[#38BDF8]">
+                  <Landmark className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold tracking-wider text-[#38BDF8] uppercase">
+                    Cuenta Bancaria Autorizada para Pagos
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-slate-100 sm:text-base">
+                    {scheme.bankAccount.bank} ·{" "}
+                    {scheme.bankAccount.accountType} No.{" "}
+                    <span className="font-mono text-[#F3E5AB]">
+                      {scheme.bankAccount.accountNumber}
+                    </span>
+                  </p>
+                  <p className="text-xs text-slate-400 sm:text-sm">
+                    A nombre de{" "}
+                    <strong className="text-slate-200">
+                      {scheme.bankAccount.holder}
+                    </strong>
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCopyAccount}
+                className="no-print inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/12 px-4 py-2.5 text-sm font-semibold text-[#F3E5AB] transition hover:bg-[#D4AF37]/22"
+              >
+                {copiedAccount ? (
+                  <>
+                    <Check className="h-4 w-4 text-[#10B981]" />
+                    <span>Cuenta copiada</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4 text-[#D4AF37]" />
+                    <span>Copiar cuenta</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </motion.article>
 
           <div className="print-cols-2 mt-6 grid items-stretch gap-6 lg:grid-cols-12">
             {/* Warranty & Validity */}
@@ -212,16 +253,28 @@ export default function CommercialTerms() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-4">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-                <p className="text-sm leading-relaxed text-slate-300">
-                  <strong className="text-amber-200">Nota legal: </strong>
-                  {COMMERCIAL_TERMS.warranty.exclusions}
-                </p>
+              <div className="mt-5 space-y-3">
+                <div className="flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-4">
+                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                  <p className="text-sm leading-relaxed text-slate-300">
+                    <strong className="text-amber-200">Nota legal: </strong>
+                    {COMMERCIAL_TERMS.warranty.exclusions}
+                  </p>
+                </div>
+
+                <div className="flex items-start gap-3 rounded-2xl border border-[#38BDF8]/25 bg-[#38BDF8]/[0.05] p-4">
+                  <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
+                  <p className="text-sm leading-relaxed text-slate-300">
+                    <strong className="text-[#38BDF8]">
+                      {COMMERCIAL_TERMS.scopeDelimitation.title}:{" "}
+                    </strong>
+                    {COMMERCIAL_TERMS.scopeDelimitation.description}
+                  </p>
+                </div>
               </div>
             </motion.div>
 
-            {/* Rosa Coral Executive Contact & Print Card */}
+            {/* MEGASEGURIDAD Executive Contact & Print Card */}
             <motion.aside
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -234,14 +287,19 @@ export default function CommercialTerms() {
               className="luxury-card print-keep-together flex h-full flex-col justify-between rounded-3xl border-[#D4AF37]/30 p-6 sm:p-8 lg:col-span-5"
             >
               <div>
-                <div className="print-dark-logo relative h-16 w-72 overflow-hidden rounded-xl border border-white/10 bg-[#050608] px-3 py-1.5">
-                  <Image
-                    src={QUOTE_METADATA.provider.logoPath}
-                    alt="Logo Seguridad Explorer LTDA / IngExpertos"
-                    fill
-                    sizes="288px"
-                    className="object-contain"
-                  />
+                <div className="print-dark-logo inline-flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#050608] px-4 py-2.5">
+                  <span className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14">
+                    <Image
+                      src={QUOTE_METADATA.provider.logoPath}
+                      alt="Logo MEGASEGURIDAD"
+                      fill
+                      sizes="56px"
+                      className="object-contain"
+                    />
+                  </span>
+                  <span className="text-xl font-bold tracking-[0.14em] text-slate-100 uppercase">
+                    {QUOTE_METADATA.provider.brandName}
+                  </span>
                 </div>
 
                 <div className="mt-6">
@@ -277,20 +335,6 @@ export default function CommercialTerms() {
                     <dt className="visually-hidden">Dirección</dt>
                     <dd>{QUOTE_METADATA.provider.address}</dd>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <Globe className="h-4 w-4 shrink-0 text-[#D4AF37]" />
-                    <dt className="visually-hidden">Sitio web</dt>
-                    <dd>
-                      <a
-                        href={QUOTE_METADATA.provider.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline decoration-white/25 underline-offset-4 transition hover:text-[#F3E5AB]"
-                      >
-                        www.seguridadexplorer.com
-                      </a>
-                    </dd>
-                  </div>
                 </dl>
               </div>
 
@@ -307,7 +351,7 @@ export default function CommercialTerms() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <a
-                    href={`mailto:${QUOTE_METADATA.provider.email}?subject=Propuesta%20Edificio%20Domus%20-%20Cotizaci%C3%B3n%20I-P.A.11`}
+                    href={`mailto:${QUOTE_METADATA.provider.email}?subject=Propuesta%20Edificio%20Domus%20-%20Cotizaci%C3%B3n%20${QUOTE_METADATA.quoteNumber}`}
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-[#D4AF37]/50 hover:bg-white/[0.08]"
                   >
                     <Mail className="h-4 w-4 text-[#38BDF8]" />
