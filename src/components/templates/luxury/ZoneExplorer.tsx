@@ -16,11 +16,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import {
-  BUILDING_ZONES,
-  ENGINEERING_PILLARS,
-  EngineeringPillar,
-} from "@/data/domus-quote";
+import type { EngineeringPillar, ZonesContent } from "@/types/proposal";
 
 const ZONE_ICONS: Record<string, typeof DoorOpen> = {
   "porteria-domicilios": DoorOpen,
@@ -56,16 +52,24 @@ const PILLAR_STYLES: Record<
   },
 };
 
-export default function ZoneExplorer() {
-  const [activeZoneId, setActiveZoneId] = useState(BUILDING_ZONES[0].id);
+interface ZoneExplorerProps {
+  section: ZonesContent;
+  engineeringPillars?: EngineeringPillar[];
+}
+
+export default function ZoneExplorer({
+  section,
+  engineeringPillars,
+}: ZoneExplorerProps) {
+  const { zones, blueprint } = section;
+  const [activeZoneId, setActiveZoneId] = useState(zones[0].id);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const modalTitleId = useId();
   const sectionHeadingId = useId();
 
-  const activeZone =
-    BUILDING_ZONES.find((z) => z.id === activeZoneId) ?? BUILDING_ZONES[0];
+  const activeZone = zones.find((z) => z.id === activeZoneId) ?? zones[0];
   const featuredPhoto =
     activeZone.gallery[activePhotoIndex] ?? activeZone.gallery[0];
 
@@ -112,7 +116,7 @@ export default function ZoneExplorer() {
     e: React.KeyboardEvent<HTMLButtonElement>,
     index: number
   ) => {
-    const count = BUILDING_ZONES.length;
+    const count = zones.length;
     let nextIndex = -1;
     if (e.key === "ArrowRight") nextIndex = (index + 1) % count;
     else if (e.key === "ArrowLeft") nextIndex = (index - 1 + count) % count;
@@ -121,7 +125,7 @@ export default function ZoneExplorer() {
 
     if (nextIndex !== -1) {
       e.preventDefault();
-      selectZone(BUILDING_ZONES[nextIndex].id);
+      selectZone(zones[nextIndex].id);
       tabRefs.current[nextIndex]?.focus();
     }
   };
@@ -143,38 +147,38 @@ export default function ZoneExplorer() {
           >
             <div>
               <p className="text-xs font-semibold tracking-[0.22em] text-[#D4AF37] uppercase sm:text-sm">
-                Recorrido por Áreas del Edificio
+                {section.eyebrow}
               </p>
               <h2
                 id={sectionHeadingId}
                 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-slate-50 sm:text-4xl lg:text-[2.65rem]"
               >
-                Cobertura Completa por Zonas
+                {section.title}
               </h2>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-400 sm:text-lg">
-                Así se distribuyen los 14 lectores faciales, 5 electroimanes, 6
-                brazos hidráulicos, 5 botones sin contacto y 12 botones de
-                emergencia en todo el edificio.
+                {section.subtitle}
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => dialogRef.current?.showModal()}
-              className="no-print inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-5 py-3 text-sm font-semibold text-[#F3E5AB] transition hover:bg-[#D4AF37]/20 sm:text-base lg:self-auto"
-            >
-              <MapIcon className="h-4 w-4 text-[#D4AF37]" />
-              Ver Plano General de Ubicación
-            </button>
+            {blueprint ? (
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.showModal()}
+                className="no-print inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-5 py-3 text-sm font-semibold text-[#F3E5AB] transition hover:bg-[#D4AF37]/20 sm:text-base lg:self-auto"
+              >
+                <MapIcon className="h-4 w-4 text-[#D4AF37]" />
+                Ver Plano General de Ubicación
+              </button>
+            ) : null}
           </motion.div>
 
-          {/* Symmetrical 4-Column Zone Selector */}
+          {/* Symmetrical Zone Selector */}
           <div
             role="tablist"
-            aria-label="Zonas de cobertura del Edificio Domus"
+            aria-label="Zonas de cobertura de la copropiedad"
             className="no-print mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4"
           >
-            {BUILDING_ZONES.map((zone, index) => {
+            {zones.map((zone, index) => {
               const Icon = ZONE_ICONS[zone.id] ?? Building;
               const selected = zone.id === activeZone.id;
               return (
@@ -225,7 +229,7 @@ export default function ZoneExplorer() {
             })}
           </div>
 
-          {/* Active Zone Panel: Balanced 6/6 Top Split + Full-Width 3-Column Bottom Strip */}
+          {/* Active Zone Panel */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeZone.id}
@@ -239,7 +243,6 @@ export default function ZoneExplorer() {
               className="luxury-card mt-5 rounded-3xl p-6 sm:p-8"
             >
               <div className="grid items-start gap-8 lg:grid-cols-12">
-                {/* Left Column (6 cols): Narrative + Current Situation + Operation Flow */}
                 <div className="space-y-6 lg:col-span-6">
                   <div>
                     <span className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-3.5 py-1 font-mono text-xs font-semibold text-[#38BDF8] sm:text-sm">
@@ -282,7 +285,7 @@ export default function ZoneExplorer() {
                   </div>
                 </div>
 
-                {/* Right Column (6 cols): Uniform Featured Gallery + Visible All-Photos Strip */}
+                {/* Right Column: Uniform Featured Gallery + Visible All-Photos Strip */}
                 <div className="space-y-4 lg:col-span-6">
                   <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#0D1018]">
                     <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -299,7 +302,6 @@ export default function ZoneExplorer() {
                     </figcaption>
                   </figure>
 
-                  {/* Visible Thumbnail Grid so all zone photos stay visible & selectable */}
                   <div
                     className={`grid gap-3 ${
                       activeZone.gallery.length === 3
@@ -340,7 +342,7 @@ export default function ZoneExplorer() {
                 </div>
               </div>
 
-              {/* Full-Width 3-Column Hardware Summary Strip (eliminates narrow 10-line cramping) */}
+              {/* Full-Width 3-Column Hardware Summary Strip */}
               <div className="print-cols-3 mt-8 grid items-stretch gap-4 border-t border-white/10 pt-6 md:grid-cols-3">
                 {activeZone.hardwareSummary.map((hw) => (
                   <div
@@ -360,94 +362,95 @@ export default function ZoneExplorer() {
           </AnimatePresence>
 
           {/* Integrated Engineering Pillars */}
-          <div className="print-cols-3 mt-8 grid items-stretch gap-5 md:grid-cols-3">
-            {ENGINEERING_PILLARS.map((pillar, index) => {
-              const Icon = PILLAR_ICONS[pillar.id] ?? Cpu;
-              const style = PILLAR_STYLES[pillar.accent];
-              return (
-                <motion.article
-                  key={pillar.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.08,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={`luxury-card flex h-full flex-col justify-between rounded-2xl p-6 ${style.border}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold ${style.badge}`}
-                      >
-                        {pillar.metric}
-                      </span>
-                      <Icon className={`h-5 w-5 ${style.icon}`} />
+          {engineeringPillars && engineeringPillars.length > 0 ? (
+            <div className="print-cols-3 mt-8 grid items-stretch gap-5 md:grid-cols-3">
+              {engineeringPillars.map((pillar, index) => {
+                const Icon = PILLAR_ICONS[pillar.id] ?? Cpu;
+                const style = PILLAR_STYLES[pillar.accent];
+                return (
+                  <motion.article
+                    key={pillar.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className={`luxury-card flex h-full flex-col justify-between rounded-2xl p-6 ${style.border}`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold ${style.badge}`}
+                        >
+                          {pillar.metric}
+                        </span>
+                        <Icon className={`h-5 w-5 ${style.icon}`} />
+                      </div>
+                      <h3 className="mt-4 text-lg font-bold text-slate-50 sm:text-xl">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1 font-mono text-xs text-slate-400 sm:text-sm">
+                        {pillar.model}
+                      </p>
                     </div>
-                    <h3 className="mt-4 text-lg font-bold text-slate-50 sm:text-xl">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-1 font-mono text-xs text-slate-400 sm:text-sm">
-                      {pillar.model}
+                    <p className="mt-3 text-[15px] leading-relaxed text-slate-300 sm:text-base">
+                      {pillar.description}
                     </p>
-                  </div>
-                  <p className="mt-3 text-[15px] leading-relaxed text-slate-300 sm:text-base">
-                    {pillar.description}
-                  </p>
-                </motion.article>
-              );
-            })}
-          </div>
+                  </motion.article>
+                );
+              })}
+            </div>
+          ) : null}
         </div>
 
         {/* Native <dialog> Modal for Architectural Floorplan */}
-        <dialog
-          ref={dialogRef}
-          closedby="any"
-          aria-labelledby={modalTitleId}
-        >
-          <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-            <div>
-              <p className="font-mono text-xs tracking-wider text-[#D4AF37] uppercase">
-                Plano de Distribución · Sótano 1 y Recepción
+        {blueprint ? (
+          <dialog
+            ref={dialogRef}
+            closedby="any"
+            aria-labelledby={modalTitleId}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+              <div>
+                <p className="font-mono text-xs tracking-wider text-[#D4AF37] uppercase">
+                  {blueprint.eyebrow}
+                </p>
+                <h3
+                  id={modalTitleId}
+                  className="text-lg font-bold text-slate-50 sm:text-xl"
+                >
+                  {blueprint.title}
+                </h3>
+              </div>
+              <form method="dialog">
+                <button
+                  type="submit"
+                  aria-label="Cerrar plano general"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition hover:border-[#D4AF37]/50 hover:text-white"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </form>
+            </div>
+            <div className="p-5 sm:p-6">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-white">
+                <Image
+                  src={blueprint.image}
+                  alt={blueprint.alt}
+                  fill
+                  sizes="90vw"
+                  className="object-contain"
+                />
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                {blueprint.description}
               </p>
-              <h3
-                id={modalTitleId}
-                className="text-lg font-bold text-slate-50 sm:text-xl"
-              >
-                Mapa General de Equipos en el Edificio
-              </h3>
             </div>
-            <form method="dialog">
-              <button
-                type="submit"
-                aria-label="Cerrar plano general"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition hover:border-[#D4AF37]/50 hover:text-white"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </form>
-          </div>
-          <div className="p-5 sm:p-6">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-white">
-              <Image
-                src="/images/blueprint-sotano.webp"
-                alt="Plano arquitectónico de ubicación de faciales, esclusa, LPR, botones de emergencia, UPS y estaciones de control"
-                fill
-                sizes="90vw"
-                className="object-contain"
-              />
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-slate-300">
-              Ubicación general de los 14 lectores faciales, la esclusa de
-              ascensores, los botones de emergencia en sótanos, las cámaras de
-              placas vehiculares y los equipos de respaldo y cómputo en
-              portería.
-            </p>
-          </div>
-        </dialog>
+          </dialog>
+        ) : null}
       </section>
     </MotionConfig>
   );

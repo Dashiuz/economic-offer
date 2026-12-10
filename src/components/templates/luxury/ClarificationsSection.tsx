@@ -1,9 +1,13 @@
 "use client";
 
 import { motion, MotionConfig } from "framer-motion";
-import { CLARIFICATIONS } from "@/data/domus-quote";
+import type { ClarificationsContent } from "@/types/proposal";
 
-export default function ClarificationsSection() {
+export default function ClarificationsSection({
+  clarifications,
+}: {
+  clarifications: ClarificationsContent;
+}) {
   return (
     <MotionConfig reducedMotion="user">
       <section
@@ -27,11 +31,11 @@ export default function ClarificationsSection() {
 
             <div className="luxury-card print-keep-together mt-6 rounded-3xl border-[#D4AF37]/30 p-6 sm:p-8">
               <p className="font-mono text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase sm:text-sm">
-                {CLARIFICATIONS.priorityLabel}
+                {clarifications.priorityLabel}
               </p>
 
               <ol className="mt-4 space-y-3">
-                {CLARIFICATIONS.items.map((item) => (
+                {clarifications.items.map((item) => (
                   <li
                     key={item.number}
                     className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-[#090A0F]/65 px-5 py-4 text-base leading-relaxed text-slate-100 sm:text-lg"

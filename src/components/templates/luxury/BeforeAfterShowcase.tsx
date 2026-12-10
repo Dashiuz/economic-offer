@@ -10,7 +10,7 @@ import {
   MoveHorizontal,
   Sparkles,
 } from "lucide-react";
-import { BEFORE_AFTER_CASES, BeforeAfterCase } from "@/data/domus-quote";
+import type { BeforeAfterCase } from "@/types/proposal";
 
 function InteractiveImageComparator({ item }: { item: BeforeAfterCase }) {
   const [splitPercent, setSplitPercent] = useState(52);
@@ -35,9 +35,7 @@ function InteractiveImageComparator({ item }: { item: BeforeAfterCase }) {
             />
             <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-[#090A0F]/85 px-3 py-1 text-xs font-semibold text-amber-300 backdrop-blur-md">
               <AlertTriangle className="h-3.5 w-3.5" />
-              {item.id === "autonomia-vehicular"
-                ? "Pedestal Modernizado"
-                : "Antes · Estado Actual"}
+              {item.beforeBadge ?? "Antes · Estado Actual"}
             </span>
           </div>
           <figcaption className="border-t border-white/8 px-4 py-3 text-sm leading-relaxed text-slate-300">
@@ -60,9 +58,7 @@ function InteractiveImageComparator({ item }: { item: BeforeAfterCase }) {
             />
             <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/40 bg-[#090A0F]/85 px-3 py-1 text-xs font-semibold text-[#10B981] backdrop-blur-md">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              {item.id === "autonomia-vehicular"
-                ? "Salida Sótano Autónoma"
-                : "Después · Solución Domus"}
+              {item.afterBadge ?? "Después · Solución Propuesta"}
             </span>
           </div>
           <figcaption className="border-t border-white/8 px-4 py-3 text-sm leading-relaxed text-slate-300">
@@ -158,10 +154,13 @@ function InteractiveImageComparator({ item }: { item: BeforeAfterCase }) {
   );
 }
 
-export default function BeforeAfterShowcase() {
-  const [activeId, setActiveId] = useState(BEFORE_AFTER_CASES[0].id);
-  const activeItem =
-    BEFORE_AFTER_CASES.find((c) => c.id === activeId) ?? BEFORE_AFTER_CASES[0];
+export default function BeforeAfterShowcase({
+  cases,
+}: {
+  cases: BeforeAfterCase[];
+}) {
+  const [activeId, setActiveId] = useState(cases[0].id);
+  const activeItem = cases.find((c) => c.id === activeId) ?? cases[0];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -185,13 +184,13 @@ export default function BeforeAfterShowcase() {
               cuidando la estética del edificio.
             </p>
 
-            {/* Full-width Symmetrical 3-Column Selector (zero stair-stepping) */}
+            {/* Full-width Symmetrical 3-Column Selector */}
             <div
               role="tablist"
               aria-label="Casos de transformación arquitectónica"
               className="no-print mt-8 grid grid-cols-1 gap-3 md:grid-cols-3"
             >
-              {BEFORE_AFTER_CASES.map((item) => {
+              {cases.map((item) => {
                 const selected = item.id === activeItem.id;
                 return (
                   <button
