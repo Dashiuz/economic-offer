@@ -73,6 +73,26 @@ body {
   color: transparent;
 }
 
+/* Emerald-to-Gold botanical luxury gradient text (Cedro Verde) */
+.text-emerald-gold-gradient {
+  background: linear-gradient(135deg, #10b981 0%, #6ee7b7 38%, #f3e5ab 75%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Accessible tab indicator using border on pseudo-element (WCAG 1.4.1 / Forced Colors) */
+[role="tab"].cedro-tab {
+  position: relative;
+}
+
+[role="tab"].cedro-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid #10b981;
+}
+
 /* Accessible visually hidden helper for skip-link & SR labels */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
@@ -145,6 +165,12 @@ dialog:modal {
   border: 1px solid rgba(212, 175, 55, 0.35);
   border-radius: 1rem;
   padding: 0;
+}
+
+dialog.cedro-lightbox:modal {
+  max-inline-size: min(95vw, 80rem);
+  max-block-size: 92dvh;
+  border-color: rgba(16, 185, 129, 0.35);
 }
 
 dialog::backdrop {
@@ -396,6 +422,12 @@ details.domus-accordion[open] .accordion-chevron {
     background: none !important;
     color: #7c580c !important;
     -webkit-text-fill-color: #7c580c !important;
+  }
+
+  .text-emerald-gold-gradient {
+    background: none !important;
+    color: #047857 !important;
+    -webkit-text-fill-color: #047857 !important;
   }
 
   main [class*="text-slate-400"],

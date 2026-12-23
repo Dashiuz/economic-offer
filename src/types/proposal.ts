@@ -131,6 +131,7 @@ export interface BankAccountInfo {
   accountType: string;
   accountNumber: string;
   holder: string;
+  nit?: string;
 }
 
 export interface QuoteMetadata {
@@ -279,12 +280,149 @@ export interface ClientCatalogEntry {
   quoteNumber: string;
   date: string;
   status: "active" | "draft";
-  template: "luxury" | "draft";
+  template: "luxury" | "integral-luxury" | "draft";
   totalAmount?: number;
   itemCount?: number;
   paymentSchemeLabel?: string;
   thumbnail?: string;
   address?: string;
+}
+
+export interface DiagnosticMonitorRow {
+  monitor: string;
+  active: string;
+  activeTone: "ok" | "warn" | "fail";
+  failures: string;
+  finding: string;
+}
+
+export interface DiagnosticAlert {
+  id: string;
+  severity: "critical" | "warning" | "compliance";
+  title: string;
+  description: string;
+}
+
+export interface CctvDiagnosticData {
+  totalReported: number;
+  operationalCount: number;
+  operationalPercent: number;
+  stableCount: number;
+  intermittentCount: number;
+  intermittentNote: string;
+  outOfServiceCount: number;
+  outOfServicePercent: number;
+  explicitFailures: number;
+  missingOrBlack: number;
+  monitors: DiagnosticMonitorRow[];
+  alerts: DiagnosticAlert[];
+  comparison: { current: string; proposed: string }[];
+}
+
+export interface TechnicalMediaMetric {
+  label: string;
+  value: string;
+  tone?: "neutral" | "emerald" | "cyan" | "gold";
+}
+
+export interface TechnicalMediaItem {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  imagePath: string;
+  width: number;
+  height: number;
+  metrics?: TechnicalMediaMetric[];
+}
+
+export interface VehicularFocusData {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  problems: { title: string; detail: string }[];
+  solutions: { title: string; detail: string }[];
+  evidences: TechnicalMediaItem[];
+}
+
+export interface InvestmentSystemItem {
+  id: string;
+  name: string;
+  category: "hw" | "obra";
+  isTop3: boolean;
+  subtotal: number;
+  percentage: number;
+  accentColor: string;
+  bullets: string[];
+}
+
+export interface IntegralFinancialSummary {
+  subtotal: number;
+  ivaRate: number;
+  ivaAmount: number;
+  total: number;
+  advance50Percent: number;
+  balance50Percent: number;
+  apartmentsCount: number;
+  totalPerApartment: number;
+  installmentPerApartment: number;
+  top3Percentage: number;
+}
+
+export interface OverlappingGanttPhase {
+  id: string;
+  code: string;
+  title: string;
+  weeks: number[];
+  accent: "emerald" | "cyan" | "gold";
+  deliverables: string[];
+}
+
+export interface IntegralScheduleData {
+  totalDays: number;
+  totalWeeks: number;
+  defaultStartDate: string;
+  holidayNote: string;
+  originalReferenceNote: string;
+  phases: OverlappingGanttPhase[];
+}
+
+export interface FixedPriceGuaranteeData {
+  title: string;
+  statement: string;
+  exclusionNote: string;
+}
+
+export interface IntegralCommercialTerms {
+  paymentSchemeTitle: string;
+  paymentSchemeSubtitle: string;
+  taxNote: string;
+  validityNote: string;
+  bankAccount: BankAccountInfo;
+  guarantee: FixedPriceGuaranteeData;
+  phases: PaymentPhase[];
+}
+
+export interface IntegralLuxuryProposalData {
+  slug: string;
+  template: "integral-luxury";
+  metadata: QuoteMetadata;
+  clientLogoPath: string;
+  propertyStats: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroHighlight: string;
+  heroSummary: string;
+  heroMetrics: HeroMetric[];
+  cctvDiagnostic: CctvDiagnosticData;
+  vehicularFocus: VehicularFocusData;
+  blueprints: TechnicalMediaItem[];
+  beforeAfterAnexos: TechnicalMediaItem[];
+  investmentSystems: InvestmentSystemItem[];
+  financialSummary: IntegralFinancialSummary;
+  schedule: IntegralScheduleData;
+  commercialTerms: IntegralCommercialTerms;
 }
 
 export interface LuxuryProposalData {
@@ -313,4 +451,7 @@ export interface DraftProposalData {
   provider: ProviderInfo;
 }
 
-export type ClientProposal = LuxuryProposalData | DraftProposalData;
+export type ClientProposal =
+  | LuxuryProposalData
+  | IntegralLuxuryProposalData
+  | DraftProposalData;
