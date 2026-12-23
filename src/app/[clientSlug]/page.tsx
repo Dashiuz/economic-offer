@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Clock, Mail, MessageCircle, Phone } from "lucide-react";
+import IntegralLuxuryProposalPage from "@/components/templates/integral-luxury/IntegralLuxuryProposalPage";
 import LuxuryProposalPage from "@/components/templates/luxury/LuxuryProposalPage";
 import { getAllClientSlugs, getClientProposal } from "@/data/clients/registry";
 
@@ -34,6 +35,14 @@ export async function generateMetadata({
     };
   }
 
+  if (proposal.template === "integral-luxury") {
+    return {
+      title: `Propuesta Integral ${proposal.metadata.client.building} · Cotización #${proposal.metadata.quoteNumber}`,
+      description: `Propuesta técnica y comercial integral de modernización de CCTV IP y control de acceso biométrico para ${proposal.metadata.client.building} por ${proposal.metadata.provider.brandName}.`,
+      robots: { index: false, follow: false },
+    };
+  }
+
   return {
     title: `Propuesta Económica ${proposal.metadata.client.building} · Cotización #${proposal.metadata.quoteNumber}`,
     description: `Propuesta técnica y económica de ${proposal.metadata.projectTitle.toLowerCase()} para ${proposal.metadata.client.building} por ${proposal.metadata.provider.brandName}.`,
@@ -51,6 +60,10 @@ export default async function ClientProposalRoute({ params }: ClientPageProps) {
 
   if (proposal.template === "luxury") {
     return <LuxuryProposalPage proposal={proposal} />;
+  }
+
+  if (proposal.template === "integral-luxury") {
+    return <IntegralLuxuryProposalPage proposal={proposal} />;
   }
 
   return (

@@ -16,11 +16,15 @@ export const CLIENT_CATALOG: ClientCatalogEntry[] = [
   },
   {
     slug: "cedro",
-    name: "Conjunto Residencial Cedro",
-    subtitle: "Propuesta de Seguridad Electrónica y Control de Acceso",
-    quoteNumber: "Pendiente",
-    date: "Próximamente",
-    status: "draft",
-    template: "draft",
+    name: "Conjunto Residencial Cedro Verde",
+    subtitle:
+      "Modernización Integral de CCTV IP y Control de Acceso Biométrico",
+    quoteNumber: "MEGA-202602-RCC",
+    date: "21 de diciembre de 2026",
+    status: "active",
+    template: "integral-luxury",
+    totalAmount: 202473795,
+    paymentSchemeLabel: "50% / 50% · Precio Fijo",
+    thumbnail: "/images/clients/cedro/anexos/af-vehicular.webp",
   },
 ];

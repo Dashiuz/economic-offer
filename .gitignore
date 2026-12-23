@@ -22,3 +22,4 @@ yarn-error.log*
 # Local AI Context & Source Materials (Not for repo / Vercel deployment)
 .agents/
 context-source/
+implementation_plans/
